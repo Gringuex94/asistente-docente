@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistente Docente</title>
+<meta name="theme-color" content="#2A1216">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asistente Docente">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{--b:#8B1E2D;--b2:#2A1216;--fondo:#F6F2F0;--tinta:#1F1A1B;--gris:#6B5B5E;--borde:#DCCFD1}
+  html,body{margin:0;height:100%;background:var(--b2)}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--tinta)}
+  /* La app ocupa toda la pantalla; arriba solo la franja del celu */
+  #app{position:fixed;inset:env(safe-area-inset-top,0px) 0 0 0;width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:var(--fondo)}
+  .capa{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--fondo);z-index:2}
+  .caja{max-width:420px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center}
+  .caja h1{margin:0;font-size:20px}
+  .caja p{margin:0;color:var(--gris);font-size:15px;line-height:1.5}
+  .btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--b);color:#fff;font:600 16px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .btn.sec{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+  .giro{width:34px;height:34px;border-radius:50%;border:4px solid var(--borde);border-top-color:var(--b);animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  ol{text-align:left;margin:0;padding-left:22px;color:var(--gris);font-size:14px;line-height:1.55}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<iframe id="app" title="Asistente Docente" allow="microphone; clipboard-write"></iframe>
+
+<div class="capa" id="cargando">
+  <div class="caja">
+    <img src="icons/icon-192.png" width="72" height="72" alt="">
+    <div class="giro" aria-hidden="true"></div>
+    <p>Abriendo Asistente Docente…</p>
+  </div>
+</div>
+
+<div class="capa" id="ayuda" hidden>
+  <div class="caja">
+    <img src="icons/icon-192.png" width="64" height="64" alt="">
+    <h1>Entrá con tu cuenta de Google</h1>
+    <p>La primera vez (o si cerraste sesión), Google te pide que elijas tu cuenta y des permiso. Se hace una sola vez.</p>
+    <a class="btn" id="entrar" href="#">Entrar con Google</a>
+    <ol>
+      <li>Elegí tu cuenta de Google.</li>
+      <li>Si aparece “Google no verificó esta app”, tocá <b>Configuración avanzada</b> → <b>Ir a Asistente Docente</b>.</li>
+      <li>Tocá <b>Permitir</b>.</li>
+    </ol>
+    <p style="font-size:13px">¿Tenés varias cuentas de Google abiertas? Si no carga, cerrá las otras o abrí la app en una ventana de incógnito.</p>
+    <button class="btn sec" onclick="location.reload()">Ya entré, volver a intentar</button>
+  </div>
+</div>
+
+<script>
+/* Link de la app para todos los docentes (Apps Script). Si cambia, se cambia solo acá. */
+const APP = 'https://script.google.com/macros/s/AKfycbwC4G9XOLw-YWet6D6fHHHVkvWITzLeBif43VnD6i4kYiBE53zDhD7hcWW0raMW73LFCQ/exec';
+const marco = document.getElementById('app');
+let lista = false;
+// La app avisa con un mensaje cuando terminó de abrir (si no avisa, casi siempre falta entrar con Google)
+addEventListener('message', e => {
+  if (!/(^|\.)google(usercontent)?\.com$/.test(new URL(e.origin).hostname)) return;
+  if (e.data && e.data.ad === 'listo') { lista = true; document.getElementById('cargando').hidden = true; document.getElementById('ayuda').hidden = true; }
+});
+marco.src = APP;
+// Sin respuesta en 12 segundos: ofrecemos entrar con Google en la ventana completa (ahí sí se ve el permiso)
+setTimeout(() => { if (!lista) { document.getElementById('cargando').hidden = true; document.getElementById('ayuda').hidden = false; } }, 12000);
+document.getElementById('entrar').href = APP;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

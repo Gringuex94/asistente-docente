@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistente Docente</title>
+<meta name="description" content="Tu libreta, el dictado de notas, tus estudiantes y la carga en el CiDi, en un solo lugar. Para docentes de Córdoba.">
+<meta name="theme-color" content="#2A1216">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+  :root{--b:#8B1E2D;--b2:#2A1216;--fondo:#F6F2F0;--sup:#FFFFFF;--sup2:#FBF8F7;--tinta:#1F1A1B;--gris:#6B5B5E;--linea:#EADFE0;--rosa:#F2B8C0;--ok:#1E5E3A}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--tinta);font-size:16px;line-height:1.55}
+  .ancho{max-width:960px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  header.tapa{background:var(--b2);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+  .barra{display:flex;align-items:center;gap:10px;padding-block:16px}
+  .barra b{font:700 18px 'Space Grotesk',Inter,sans-serif}
+  .barra .jr{margin-left:auto;font:400 12px Georgia,serif;letter-spacing:.12em;opacity:.55}
+  .hero{padding-block:36px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+  .hero h1{font:700 clamp(30px,5vw,44px)/1.1 'Space Grotesk',Inter,sans-serif;margin:0 0 14px;text-wrap:balance}
+  .hero h1 span{color:var(--rosa)}
+  .hero p{margin:0 0 22px;color:#E9DADC;font-size:18px;max-width:34em}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+  .btn.prim{background:#fff;color:var(--b)}
+  .btn.inst{background:var(--b);color:#fff;border:1.5px solid var(--rosa)}
+  .nota{font-size:13px;color:#CDB9BC;margin:14px 0 0}
+  /* Mini maqueta de la libreta, como en la app */
+  .maqueta{background:var(--sup);color:var(--tinta);border-radius:16px;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);font-size:13px}
+  .maqueta .t{font-weight:700;margin-bottom:8px}
+  .maqueta table{width:100%;border-collapse:collapse}
+  .maqueta th,.maqueta td{padding:5px 6px;border-bottom:1px solid var(--linea);text-align:center}
+  .maqueta td:first-child,.maqueta th:first-child{text-align:left}
+  .maqueta .nfn{color:#B5651D;font-weight:700;background:#FFF6EA}
+  .maqueta .mal{color:var(--b);font-weight:700}
+  .dicta{margin-top:10px;background:var(--sup2);border-radius:10px;padding:8px 10px;color:var(--gris);font-style:italic}
+  section{padding-block:44px}
+  h2{font:700 26px 'Space Grotesk',Inter,sans-serif;margin:0 0 6px}
+  .sub{color:var(--gris);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--sup);border-radius:16px;padding:18px;min-width:0}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--gris);font-size:15px}
+  .card .ic{font-size:22px;margin-bottom:6px}
+  .pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+  .pasos li{background:var(--sup);border-radius:16px;padding:18px;position:relative;min-width:0}
+  .pasos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;font-weight:700;margin-bottom:8px}
+  .pasos b{display:block;margin-bottom:4px}
+  .pasos span{color:var(--gris);font-size:15px}
+  .ios{display:none;background:#FFF6EA;border-left:3px solid #B5651D;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+  .seguro{display:flex;gap:14px;flex-wrap:wrap}
+  .seguro div{flex:1 1 260px;background:var(--sup);border-radius:16px;padding:16px;font-size:15px}
+  footer{background:var(--b2);color:#CDB9BC;font-size:14px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
+  footer a{color:#fff}
+  footer .fila{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+  .sel{user-select:all;color:#fff}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding-block:24px 36px}
+    .grid,.pasos{grid-template-columns:1fr}
+    .barra .jr{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="tapa">
+  <div class="ancho barra">
+    <img src="icons/logo.svg" width="36" height="36" alt="">
+    <b>Asistente Docente</b>
+    <span class="jr">JR producciones</span>
+  </div>
+  <div class="ancho hero">
+    <div>
+      <h1>Tus notas, tu libreta y el CiDi, <span>en un solo lugar</span>.</h1>
+      <p>Dictás las notas en voz alta, la app calcula la nota final de cada núcleo, arma la libreta en el formato del CiDi y te avisa quién debe recuperar.</p>
+      <div class="acciones">
+        <a class="btn prim" href="app.html">Entrar</a>
+        <button class="btn inst" id="instalar" hidden>📲 Instalar en este dispositivo</button>
+      </div>
+      <p class="nota" id="nota-inst">Un mes de prueba gratis, sin tarjeta. Entrás con tu cuenta de Google.</p>
+    </div>
+    <div class="maqueta" aria-hidden="true">
+      <div class="t">3.° A · Núcleo 2: Funciones</div>
+      <table>
+        <tr><th>Estudiante</th><th>N1</th><th>N2</th><th>NFN</th><th>R1</th></tr>
+        <tr><td>ACOSTA, Martina</td><td>8</td><td>9</td><td class="nfn">9</td><td></td></tr>
+        <tr><td>BENÍTEZ, Lucas</td><td>5</td><td>6</td><td class="nfn">6</td><td>7</td></tr>
+        <tr><td>CABRERA, Sofía</td><td>4</td><td>5</td><td class="nfn mal">5</td><td></td></tr>
+      </table>
+      <div class="dicta">🎙 “Acosta nueve, Benítez seis, Cabrera cinco”</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ancho">
+    <h2>Lo que hace por vos</h2>
+    <p class="sub">Pensada por un docente de secundaria de Córdoba, para el día a día del aula.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🎙</div><h3>Dictado de notas</h3><p>Decís apellido y nota, revisás la lista y se guarda en la libreta. Nada se guarda sin que lo confirmes.</p></div>
+      <div class="card"><div class="ic">🧮</div><h3>NFN automática</h3><p>La nota final de cada núcleo sale sola de los exámenes, con recuperatorios aparte, como en el CiDi.</p></div>
+      <div class="card"><div class="ic">💻</div><h3>Robot del CiDi</h3><p>Desde la compu, carga en el CiDi solo las notas que faltan. Vos entrás con tu clave: el robot nunca la ve.</p></div>
+      <div class="card"><div class="ic">📋</div><h3>Quién debe recuperar</h3><p>Cada día te muestra quién debe cada núcleo y te arma los mails para estudiantes y familias.</p></div>
+      <div class="card"><div class="ic">🗂</div><h3>Previas que no se pierden</h3><p>Seguís a quien se llevó núcleos aunque pase de año o egrese, con el nombre del tema de ese año.</p></div>
+      <div class="card"><div class="ic">🏫</div><h3>Varios colegios y materias</h3><p>Una sola cuenta para todos tus colegios, cada uno con sus cursos y su mail laboral.</p></div>
+    </div>
+  </section>
+
+  <section class="ancho" id="instalacion">
+    <h2>Instalarla lleva un minuto</h2>
+    <p class="sub">Queda como una app más: con su ícono en el celu y en la compu.</p>
+    <ol class="pasos">
+      <li><b>Tocá “Entrar”</b><span>Elegís tu cuenta de Google y das permiso. Se hace una sola vez.</span></li>
+      <li><b>Cargá tus cursos</b><span>Nombre, colegios, cursos y, si querés, la lista de estudiantes (sirve pegarla del CiDi).</span></li>
+      <li><b>Instalala</b><span>Tocá “📲 Instalar” y te queda el ícono. En la compu se abre en su propia ventana.</span></li>
+    </ol>
+    <div class="ios" id="ios">En <b>iPhone o iPad</b>: abrí esta página en Safari, tocá <b>Compartir</b> (el cuadrado con la flecha hacia arriba) y elegí <b>Agregar a inicio</b>.</div>
+  </section>
+
+  <section class="ancho">
+    <h2>Tus datos son tuyos</h2>
+    <p class="sub">La app trabaja sobre tu propia cuenta de Google.</p>
+    <div class="seguro">
+      <div>🔒 Las libretas, las notas y los contactos de tus estudiantes quedan <b>en tu Google Drive</b>. JR producciones no los ve.</div>
+      <div>✋ Es un <b>asistente</b>: todo lo que propone lo revisás, lo podés cambiar y lo confirmás vos.</div>
+      <div>🔑 No te pide contraseñas: entrás con Google, y la del CiDi la escribís vos en la página oficial.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho fila">
+    <span>Asistente Docente · JR producciones · Córdoba</span>
+    <span><a href="terminos.html">Términos y política de privacidad</a></span>
+    <span>Consultas: <span class="sel">asistentedocente.jr@gmail.com</span> · WhatsApp <span class="sel">351 5457814</span></span>
+  </div>
+</footer>
+
+<script>
+// Si ya está instalada y se abre desde el ícono, va directo a la app
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('app.html');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+const btn = document.getElementById('instalar');
+let pedido = null;
+// Chrome, Edge y Android avisan cuando se puede instalar: recién ahí aparece el botón
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; btn.hidden = false; });
+btn.addEventListener('click', async () => {
+  if (!pedido) return;
+  pedido.prompt();
+  const r = await pedido.userChoice; pedido = null; btn.hidden = true;
+  if (r.outcome === 'accepted') document.getElementById('nota-inst').textContent = '¡Listo! Ya tenés el ícono de Asistente Docente.';
+});
+addEventListener('appinstalled', () => { btn.hidden = true; });
+// iPhone y iPad no tienen botón de instalar: mostramos cómo hacerlo a mano
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.getElementById('ios').style.display = 'block';
+</script>
+</body>
+</html>
