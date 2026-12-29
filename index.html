@@ -141,7 +141,9 @@
 
 <script>
 // Si ya está instalada y se abre desde el ícono, va directo a la app
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) location.replace('app.html');
+const solo = matchMedia('(display-mode: standalone)');
+if (solo.matches || navigator.standalone) location.replace('app.html');
+solo.addEventListener('change', e => { if (e.matches) location.replace('app.html'); });   // recién instalada: Chrome pasa esta pestaña a la ventana de la app
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 const btn = document.getElementById('instalar');
