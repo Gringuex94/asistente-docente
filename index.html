@@ -52,6 +52,11 @@
   .pasos b{display:block;margin-bottom:4px}
   .pasos span{color:var(--gris);font-size:15px}
   .ios{display:none;background:#FFF6EA;border-left:3px solid #B5651D;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+  .qr{display:none;gap:20px;align-items:center;background:var(--sup);border-radius:16px;padding:18px;margin-top:14px}
+  .qr img{width:132px;height:132px;flex:0 0 auto;background:#fff;border-radius:8px}
+  .qr .tit{display:block;font-size:17px;font-weight:700;margin-bottom:4px}
+  .qr span{color:var(--gris);font-size:15px}
+  @media (min-width:761px) and (hover:hover){ .qr{display:flex} }
   .seguro{display:flex;gap:14px;flex-wrap:wrap}
   .seguro div{flex:1 1 260px;background:var(--sup);border-radius:16px;padding:16px;font-size:15px}
   footer{background:var(--b2);color:#CDB9BC;font-size:14px;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
@@ -78,7 +83,7 @@
       <p>Dictás las notas en voz alta, la app calcula la nota final de cada núcleo, arma la libreta en el formato del CiDi y te avisa quién debe recuperar.</p>
       <div class="acciones">
         <a class="btn prim" href="app.html">Entrar</a>
-        <button class="btn inst" id="instalar" hidden>📲 Instalar en este dispositivo</button>
+        <button class="btn inst" id="instalar" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg> Instalar en este dispositivo</button>
       </div>
       <p class="nota" id="nota-inst">Un mes de prueba gratis, sin tarjeta. Entrás con tu cuenta de Google.</p>
     </div>
@@ -115,8 +120,10 @@
     <ol class="pasos">
       <li><b>Tocá “Entrar”</b><span>Elegís tu cuenta de Google y das permiso. Se hace una sola vez.</span></li>
       <li><b>Cargá tus cursos</b><span>Nombre, colegios, cursos y, si querés, la lista de estudiantes (sirve pegarla del CiDi).</span></li>
-      <li><b>Instalala</b><span>Tocá “📲 Instalar” y te queda el ícono. En la compu se abre en su propia ventana.</span></li>
+      <li><b>Instalala</b><span>Tocá “Instalar” y te queda el ícono. En la compu se abre en su propia ventana.</span></li>
     </ol>
+    <div class="qr"><img src="icons/qr-celu.svg" alt="Código QR de la página de Asistente Docente">
+      <div><span class="tit" style="color:var(--tinta)">¿La querés también en el celu?</span><span>Apuntá la cámara del celu a este código: se abre esta página y tocás <b>Instalar</b>. Entrás con la misma cuenta de Google y ves las mismas libretas.</span></div></div>
     <div class="ios" id="ios">En <b>iPhone o iPad</b>: abrí esta página en Safari, tocá <b>Compartir</b> (el cuadrado con la flecha hacia arriba) y elegí <b>Agregar a inicio</b>.</div>
   </section>
 
