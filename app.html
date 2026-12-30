@@ -50,14 +50,17 @@ const marco = document.getElementById('app');
 let lista = false;
 // Abre la app directo en esta ventana. Hace falta cuando Google tiene que pedir la cuenta o el permiso,
 // porque esa pantalla de Google no se deja mostrar dentro de otra página.
-function directo() { ls.set('ad-directo', '1'); document.getElementById('msj').textContent = 'Conectando con tu cuenta de Google…'; location.replace(APP); }
-if (ls.get('ad-directo')) directo();
+function directo() { ls.set('ad-fallos', String(fallos + 1)); document.getElementById('msj').textContent = 'Conectando con tu cuenta de Google…'; location.replace(APP); }
+// Se vuelve a probar adentro de la página la vez siguiente (ya con el permiso dado, suele andar y no aparece la franja de Google).
+// Si falla 2 veces seguidas (por ejemplo, varias cuentas abiertas), queda abriendo directo para no hacerte esperar.
+const fallos = Number(ls.get('ad-fallos') || 0);
+if (fallos >= 2) directo();
 else {
   // La app avisa con un mensaje cuando terminó de abrir
   addEventListener('message', e => {
     let h = ''; try { h = new URL(e.origin).hostname; } catch (x) {}
     if (!/(^|\.)google(usercontent)?\.com$/.test(h)) return;
-    if (e.data && e.data.ad === 'listo') { lista = true; document.getElementById('cargando').hidden = true; }
+    if (e.data && e.data.ad === 'listo') { lista = true; ls.set('ad-fallos', '0'); document.getElementById('cargando').hidden = true; }
   });
   marco.src = APP;
   // Sin aviso en 15 segundos: casi siempre es que Google quiere pedir la cuenta. Seguimos solos, sin preguntar.
