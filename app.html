@@ -36,40 +36,33 @@
   <div class="caja">
     <img src="icons/icon-192.png" width="72" height="72" alt="">
     <div class="giro" aria-hidden="true"></div>
-    <p>Abriendo Asistente Docente…</p>
+    <p id="msj">Abriendo Asistente Docente…</p>
   </div>
 </div>
 
-<div class="capa" id="ayuda" hidden>
-  <div class="caja">
-    <img src="icons/icon-192.png" width="64" height="64" alt="">
-    <h1>Entrá con tu cuenta de Google</h1>
-    <p>La primera vez (o si cerraste sesión), Google te pide que elijas tu cuenta y des permiso. Se hace una sola vez.</p>
-    <a class="btn" id="entrar" href="#">Entrar con Google</a>
-    <ol>
-      <li>Elegí tu cuenta de Google.</li>
-      <li>Si aparece “Google no verificó esta app”, tocá <b>Configuración avanzada</b> → <b>Ir a Asistente Docente</b>.</li>
-      <li>Tocá <b>Permitir</b>.</li>
-    </ol>
-    <p style="font-size:13px">¿Tenés varias cuentas de Google abiertas? Si no carga, cerrá las otras o abrí la app en una ventana de incógnito.</p>
-    <button class="btn sec" onclick="location.reload()">Ya entré, volver a intentar</button>
-  </div>
-</div>
+
 
 <script>
 /* Link de la app para todos los docentes (Apps Script). Si cambia, se cambia solo acá. */
 const APP = 'https://script.google.com/macros/s/AKfycbwC4G9XOLw-YWet6D6fHHHVkvWITzLeBif43VnD6i4kYiBE53zDhD7hcWW0raMW73LFCQ/exec';
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const marco = document.getElementById('app');
 let lista = false;
-// La app avisa con un mensaje cuando terminó de abrir (si no avisa, casi siempre falta entrar con Google)
-addEventListener('message', e => {
-  if (!/(^|\.)google(usercontent)?\.com$/.test(new URL(e.origin).hostname)) return;
-  if (e.data && e.data.ad === 'listo') { lista = true; document.getElementById('cargando').hidden = true; document.getElementById('ayuda').hidden = true; }
-});
-marco.src = APP;
-// Sin respuesta en 12 segundos: ofrecemos entrar con Google en la ventana completa (ahí sí se ve el permiso)
-setTimeout(() => { if (!lista) { document.getElementById('cargando').hidden = true; document.getElementById('ayuda').hidden = false; } }, 12000);
-document.getElementById('entrar').href = APP;
+// Abre la app directo en esta ventana. Hace falta cuando Google tiene que pedir la cuenta o el permiso,
+// porque esa pantalla de Google no se deja mostrar dentro de otra página.
+function directo() { ls.set('ad-directo', '1'); document.getElementById('msj').textContent = 'Conectando con tu cuenta de Google…'; location.replace(APP); }
+if (ls.get('ad-directo')) directo();
+else {
+  // La app avisa con un mensaje cuando terminó de abrir
+  addEventListener('message', e => {
+    let h = ''; try { h = new URL(e.origin).hostname; } catch (x) {}
+    if (!/(^|\.)google(usercontent)?\.com$/.test(h)) return;
+    if (e.data && e.data.ad === 'listo') { lista = true; document.getElementById('cargando').hidden = true; }
+  });
+  marco.src = APP;
+  // Sin aviso en 15 segundos: casi siempre es que Google quiere pedir la cuenta. Seguimos solos, sin preguntar.
+  setTimeout(() => { if (!lista) directo(); }, 15000);
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
